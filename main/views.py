@@ -177,7 +177,6 @@ def personal_info_view(request):
         p.drawString(100, 670, f"Gender: {obj.gender}")
         p.drawString(100, 650, f"Address: {obj.address}")
         p.drawString(100, 630, f"Document Type: {obj.document_type}")
-
         p.save()
 
         # 3. SIGN PDF VIA WEBSOCKET
