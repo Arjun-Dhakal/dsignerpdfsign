@@ -1,0 +1,578 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1714;
+    --ink-muted: #6b645a;
+    --ink-faint: #b5afa6;
+    --cream: #faf8f4;
+    --paper: #f3f0ea;
+    --gold: #c9a84c;
+    --gold-light: #e8d49a;
+    --gold-dark: #9e7a28;
+    --border: rgba(26,23,20,0.12);
+    --border-strong: rgba(26,23,20,0.25);
+    --error-bg: #fdf2f2;
+    --error-text: #9b1c1c;
+    --error-border: #e53e3e;
+    --success-bg: #f2fdf4;
+    --success-text: #1c4a2a;
+    --success-border: #38a169;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+  }
+
+  /* ── Left panel ── */
+  .left {
+    position: relative;
+    background: var(--ink);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3rem;
+  }
+
+  .left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(201,168,76,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 50%);
+  }
+
+  .texture {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .left-brand {
+    position: relative;
+    z-index: 1;
+  }
+
+  .monogram {
+    width: 52px;
+    height: 52px;
+    border: 1px solid rgba(201,168,76,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+  }
+
+  .brand-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .left-main {
+    position: relative;
+    z-index: 1;
+  }
+
+  .left-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 4vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: #fff;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+  }
+
+  .left-tagline em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .left-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+    max-width: 320px;
+  }
+
+  .left-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .divider-line {
+    height: 1px;
+    width: 40px;
+    background: rgba(201,168,76,0.4);
+  }
+
+  .left-footer-text {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+  }
+
+  .accent-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    top: 3rem;
+    right: 3rem;
+    opacity: 0.6;
+  }
+
+  /* ── Right panel ── */
+  .right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    background: var(--cream);
+  }
+
+  .form-shell {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .form-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  .form-subtitle {
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin-bottom: 2rem;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .form-subtitle a {
+    color: var(--gold-dark);
+    text-decoration: none;
+    font-weight: 400;
+  }
+
+  .form-subtitle a:hover { text-decoration: underline; }
+
+  /* ── Messages ── */
+  .messages {
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .message {
+    padding: 0.7rem 1rem;
+    border-radius: 2px;
+    font-size: 13px;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .message.error {
+    background: var(--error-bg);
+    color: var(--error-text);
+    border-left: 3px solid var(--error-border);
+  }
+
+  .message.success {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-left: 3px solid var(--success-border);
+  }
+
+  /* ── Fields ── */
+  .field {
+    margin-bottom: 1.25rem;
+  }
+
+  label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 500;
+    margin-bottom: 0.45rem;
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+
+  input[type="email"],
+  input[type="password"],
+  input[type="text"] {
+    width: 100%;
+    height: 48px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+
+  input[type="password"] { padding-right: 2.75rem; }
+
+  input:focus {
+    border-color: var(--gold);
+    background: #fff;
+  }
+
+  input.input-error {
+    border-color: var(--error-border);
+    background: var(--error-bg);
+  }
+
+  input::placeholder { color: var(--ink-faint); font-weight: 300; }
+
+  .eye-btn {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--ink-faint);
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    transition: color 0.15s;
+  }
+
+  .eye-btn:hover { color: var(--ink-muted); }
+
+  .field-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+    margin-top: -0.25rem;
+  }
+
+  .remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-weight: 300;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  .remember input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    border-radius: 0;
+    border: 1px solid var(--border-strong);
+    background: var(--paper);
+    cursor: pointer;
+    accent-color: var(--gold-dark);
+  }
+
+  .forgot {
+    font-size: 12px;
+    color: var(--gold-dark);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    font-weight: 400;
+  }
+
+  .forgot:hover { text-decoration: underline; }
+
+  /* ── Submit button ── */
+  .btn-sign-in {
+    width: 100%;
+    height: 50px;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-sign-in::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+
+  .btn-sign-in:hover { background: #2e2a26; }
+  .btn-sign-in:hover::after { transform: scaleX(1); }
+  .btn-sign-in:active { transform: scale(0.995); }
+
+  .btn-sign-in:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  /* ── Loading spinner inside button ── */
+  .spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin: 0 auto;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .btn-text { display: block; }
+
+  @media (max-width: 700px) {
+    body { grid-template-columns: 1fr; }
+    .left { display: none; }
+    .right { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ LEFT PANEL ══ -->
+<div class="left">
+  <div class="texture"></div>
+  <div class="accent-dot"></div>
+
+  <div class="left-brand">
+    <div class="monogram">A</div>
+    <div class="brand-name">Arjun Dhakal</div>
+  </div>
+
+  <div class="left-main">
+    <div class="left-tagline">
+      Welcome<br><em>back.</em>
+    </div>
+    <p class="left-sub">Sign in to continue where you left off. Your workspace is waiting.</p>
+  </div>
+
+  <div class="left-footer">
+    <div class="divider-line"></div>
+    <span class="left-footer-text">Secure &amp; Private</span>
+  </div>
+</div>
+
+<!-- ══ RIGHT PANEL ══ -->
+<div class="right">
+  <div class="form-shell">
+
+    <div class="form-eyebrow">Welcome back</div>
+    <h2 class="form-title">Sign in</h2>
+    <p class="form-subtitle">New here? <a href="{% url 'register' %}">Create an account</a></p>
+
+    <!-- Django messages -->
+    {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+          <div class="message {{ message.tags }}">
+            {% if message.tags == 'error' %}
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+            {% else %}
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            {% endif %}
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <!-- ── Login form ── -->
+    <form method="POST" action="{% url 'login' %}" id="login-form" novalidate>
+      {% csrf_token %}
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <div class="input-wrap">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            value="{{ request.POST.email }}"
+            autocomplete="email"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+          <button class="eye-btn" onclick="togglePwd()" aria-label="Toggle password visibility" type="button">
+            <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <label class="remember">
+          <input type="checkbox" name="remember_me"> Keep me signed in
+        </label>
+        <a href="#" class="forgot">Forgot password?</a>
+      </div>
+
+      <button class="btn-sign-in" type="submit" id="submit-btn">
+        <span class="btn-text">Continue</span>
+        <span class="spinner" id="spinner"></span>
+      </button>
+
+    </form>
+
+  </div>
+</div>
+
+<script>
+  // Toggle password visibility
+  function togglePwd() {
+    const inp = document.getElementById('password');
+    const icon = document.getElementById('eye-icon');
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      icon.innerHTML = `
+        <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94
+                 M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19
+                 m-6.72-1.07a3 3 0 11-4.24-4.24"/>
+        <line x1="1" y1="1" x2="23" y2="23" stroke-width="1.5" stroke="currentColor"/>`;
+    } else {
+      inp.type = 'password';
+      icon.innerHTML = `
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3"/>`;
+    }
+  }
+
+  // Show loading state on submit
+  document.getElementById('login-form').addEventListener('submit', function (e) {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    // Basic client-side validation
+    if (!email || !password) {
+      e.preventDefault();
+      if (!email) document.getElementById('email').classList.add('input-error');
+      if (!password) document.getElementById('password').classList.add('input-error');
+      return;
+    }
+
+    // Loading state
+    const btn = document.getElementById('submit-btn');
+    const text = document.querySelector('.btn-text');
+    const spinner = document.getElementById('spinner');
+    btn.disabled = true;
+    text.style.display = 'none';
+    spinner.style.display = 'block';
+  });
+
+  // Remove error highlight on input
+  document.getElementById('email').addEventListener('input', function () {
+    this.classList.remove('input-error');
+  });
+  document.getElementById('password').addEventListener('input', function () {
+    this.classList.remove('input-error');
+  });
+
+  // Auto-dismiss messages after 5 seconds
+  setTimeout(function () {
+    const msgs = document.querySelector('.messages');
+    if (msgs) {
+      msgs.style.transition = 'opacity 0.5s ease';
+      msgs.style.opacity = '0';
+      setTimeout(() => msgs.remove(), 500);
+    }
+  }, 5000);
+</script>
+</body>
+</html>

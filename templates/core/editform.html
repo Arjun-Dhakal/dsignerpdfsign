@@ -1,0 +1,134 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<style>
+
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'DM Sans', sans-serif;
+  }
+
+  .main{
+    padding:30px;
+    background:#f5f5f5;
+    min-height:100vh;
+  }
+
+  .topbar{
+    background:#fff;
+    padding:18px 25px;
+    border-radius:14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    margin-bottom:30px;
+  }
+
+  .topbar h2{
+    font-size:24px;
+    color:#222;
+  }
+
+  .form-container{
+    background:#fff;
+    padding:40px;
+    border-radius:16px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    max-width:900px;
+  }
+
+  .form-title{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:25px;
+  }
+
+  .form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+
+  input, select, textarea{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    outline:none;
+  }
+
+  textarea{
+    grid-column:span 2;
+    resize:none;
+  }
+
+  .btn{
+    margin-top:25px;
+    padding:14px 26px;
+    border:none;
+    border-radius:10px;
+    background:#d4af37;
+    color:#111;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+  }
+
+  .btn:hover{
+    background:#b99220;
+    color:#fff;
+  }
+
+</style>
+
+<div class="main">
+
+  <div class="topbar">
+    <h2>Edit Personal Info</h2>
+  </div>
+
+  <div class="form-container">
+
+    <h3 class="form-title">Update Details</h3>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="form-grid">
+
+        <input type="text" name="first_name" value="{{ obj.first_name }}" placeholder="First Name" required>
+
+        <input type="text" name="last_name" value="{{ obj.last_name }}" placeholder="Last Name" required>
+
+        <input type="email" name="email" value="{{ obj.email }}" placeholder="Email" required>
+
+        <input type="text" name="phone_number" value="{{ obj.phone_number }}" placeholder="Phone Number" required>
+
+        <input type="date" name="date_of_birth" value="{{ obj.date_of_birth }}" required>
+
+        <select name="gender" required>
+          <option value="Male" {% if obj.gender == "Male" %}selected{% endif %}>Male</option>
+          <option value="Female" {% if obj.gender == "Female" %}selected{% endif %}>Female</option>
+          <option value="Other" {% if obj.gender == "Other" %}selected{% endif %}>Other</option>
+        </select>
+
+        <input type="text" name="document_type" value="{{ obj.document_type }}" placeholder="Document Type" required>
+
+        <textarea name="address" rows="3" placeholder="Address">{{ obj.address }}</textarea>
+
+      </div>
+
+      <button type="submit" class="btn">
+        Update Information
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+{% endblock %}

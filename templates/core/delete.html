@@ -1,0 +1,140 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Delete Record</title>
+
+<style>
+
+body{
+    background:#f5f5f5;
+    font-family:Arial, sans-serif;
+}
+
+.delete-container{
+    max-width:500px;
+    margin:100px auto;
+    background:#fff;
+    padding:40px;
+    border-radius:16px;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+.icon{
+    width:80px;
+    height:80px;
+    background:#ffe5e5;
+    color:#e74c3c;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:35px;
+    margin:0 auto 20px;
+}
+
+.title{
+    font-size:26px;
+    font-weight:700;
+    margin-bottom:10px;
+    color:#222;
+}
+
+.subtitle{
+    font-size:15px;
+    color:#666;
+    margin-bottom:30px;
+    line-height:1.6;
+}
+
+.name{
+    font-weight:600;
+    color:#111;
+}
+
+.btn-row{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+.btn{
+    padding:12px 24px;
+    border:none;
+    border-radius:10px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.delete-btn{
+    background:#e74c3c;
+    color:#fff;
+}
+
+.delete-btn:hover{
+    background:#c0392b;
+}
+
+.cancel-btn{
+    background:#ececec;
+    color:#333;
+}
+
+.cancel-btn:hover{
+    background:#ddd;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="delete-container">
+
+    <div class="icon">
+        🗑
+    </div>
+
+    <div class="title">
+        Delete Record
+    </div>
+
+    <div class="subtitle">
+        Are you sure you want to delete
+        <span class="name">
+            {{ data.first_name }} {{ data.last_name }}
+        </span> ?
+        <br>
+        This action cannot be undone.
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="btn-row">
+
+            <button type="submit" class="btn delete-btn">
+                Yes, Delete
+            </button>
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
+
+{% endblock %}
